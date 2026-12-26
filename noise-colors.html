@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brown vs. pink vs. white noise — hear the difference | Hush Noise</title>
+<meta name="description" content="Play short brown, pink and white noise samples. Compare the three sounds on your speaker, then set up a timed mix in Hush Noise on iPhone or iPad.">
+<link rel="canonical" href="https://alexdea123.github.io/hush-support/noise-colors.html">
+<style>
+:root{color-scheme:dark;background:#0a0c19;color:#faf7ff;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{max-width:760px;padding:0 5% 2rem;margin:auto;box-sizing:content-box}
+header,footer{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:1.4rem 0;flex-wrap:wrap}
+header{border-bottom:1px solid #313347}header b{font-size:1.3rem;letter-spacing:-.04em}
+a{color:#cfcbff;text-underline-offset:.2em}
+h1{font:400 clamp(2.45rem,7vw,4rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:2.4rem 0 1.2rem;text-wrap:balance}
+h2{letter-spacing:-.025em;font-size:1.45rem;line-height:1.25;margin:2.3rem 0 .7rem}
+p,li{color:#c7cbdc;margin:.65rem 0}strong{color:#fff}
+.panel{margin:1.6rem 0;background:#15182c;border:1px solid #353752;border-radius:1.2rem;padding:clamp(1rem,4vw,1.6rem)}
+.sample,.controls{display:flex;align-items:center;gap:1rem}
+.sample{padding:.9rem 0;border-bottom:1px solid #ffffff20}
+.sample span{color:#dadbec;font-size:.96rem}
+button,.button{font:inherit;font-weight:650;color:#0a0c19;border:0;border-radius:2rem;padding:.6rem 1rem;cursor:pointer;background:#cdcbff}
+.sample button{min-width:7rem}
+.sample:nth-child(1) button{background:#ffcf9c}
+.sample:nth-child(2) button{background:#ffc1de}
+.sample:nth-child(3) button{background:#f1f3ff}
+button[aria-pressed=true],:focus-visible{outline:3px solid #ffe1b6;outline-offset:4px}
+.controls{padding-top:1rem;justify-content:space-between;font-size:.9rem}
+.controls button{background:#333854;color:white}button:disabled{opacity:.65;cursor:default}
+.button{display:inline-block;text-decoration:none;margin:.7rem 0 2.2rem}
+footer{border-top:1px solid #313347;font-size:.9rem;color:#c7cbdc}
+ol{padding-left:1.3rem}
+</style>
+</head>
+<body>
+<header><b>Hush Noise</b><a href="./">Help &amp; support</a></header>
+<main>
+<h1>Brown, pink or white noise?</h1>
+<p>White noise has a bright hiss. Pink takes some of the edge off. Brown puts the low rumble up front. Play them in order, then switch back to the first one. Which would you leave on?</p>
+<h2>Hear the difference</h2>
+<p>Start with your volume low. Tap a color for an eight-second sample. Each example is generated here in your browser and may sound different from the app.</p>
+<div class="panel">
+  <div class="sample"><button aria-pressed="false" data-kind="Brown">▶ Brown</button><span>Low and rolling, like distant surf</span></div>
+  <div class="sample"><button aria-pressed="false" data-kind="Pink">▶ Pink</button><span>Soft and even, like steady rain</span></div>
+  <div class="sample"><button aria-pressed="false" data-kind="White">▶ White</button><span>Bright and airy, like radio static</span></div>
+  <div class="controls"><span role="status">Ready to play</span><button id="stop" disabled>Stop</button></div>
+  <noscript>Enable JavaScript for sound samples.</noscript>
+</div>
+<p>If brown noise sounds faint on a phone speaker, try comparing it with pink on the same headphones at a low setting. Small speakers can leave out much of the bass.</p>
+<h2>Why does the color matter?</h2>
+<p>White noise spreads its power evenly per hertz. Each higher octave contains twice as many hertz, which gives white noise that bright top end. Pink spreads power evenly across octaves. Brown puts progressively less power in each higher octave.</p>
+<p>To choose, try your favorite two sounds in the room where you plan to listen. Keep the level quiet and read a paragraph with each. If you keep noticing the hiss, try a darker color. If the rumble gets distracting, go brighter.</p>
+<h2>Set a timer in Hush Noise</h2>
+<ol>
+<li>Open Hush on your iPhone or iPad. In version 1, choose a preset and open <strong>Studio</strong>.</li>
+<li>Move the mix toward noise and adjust the color. You can play noise through a speaker. Stereo headphones are for the separate binaural effect.</li>
+<li>Use the timer next to Play. Try five minutes first to hear how the sound fades at the end.</li>
+</ol>
+<p>Hush generates the sound offline, so you can keep listening after you close this page.</p>
+<a class="button" href="https://apps.apple.com/app/id6749832566">View Hush on the App Store ↗</a>
+</main>
+<footer><a href="./#help">Hush Noise support</a><a href="./#privacy">Privacy policy</a></footer>
+<script>
+const buttons = [...document.querySelectorAll('[data-kind]')];
+const statusLine = document.querySelector('[role=status]');
+const stopButton = document.getElementById('stop');
+let context, current, request = 0;
+function stop() {
+  request++;
+  if (current) {
+    current.onended = null;
+    current.stop();
+    current.disconnect();
+    current = null;
+  }
+  buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+  stopButton.disabled = true;
+  statusLine.textContent = 'Ready to play';
+}
+function sample(kind) {
+  const rate = context.sampleRate;
+  const buffer = context.createBuffer(1, 8 * rate, rate);
+  const data = buffer.getChannelData(0);
+  // Sum octave bands of random steps for pink, or leaky-integrate for brown.
+  const bands = new Float32Array(12);
+  let brown = 0, pink = 0, power = 0;
+  for (let i = 0; i < data.length; i++) {
+    const w = Math.random() * 2 - 1;
+    const band = 31 - Math.clz32((i + 1) & -(i + 1));
+    if (band < bands.length) {
+      pink += w - bands[band];
+      bands[band] = w;
+    }
+    brown = .997 * brown + w;
+    data[i] = kind === 'Brown' ? brown : kind === 'Pink' ? pink + Math.random() * 2 - 1 : w;
+    power += data[i] * data[i];
+  }
+  const scale = .035 / Math.sqrt(power / data.length);
+  for (let i = 0; i < data.length; i++) {
+    const fade = Math.min(1, i / (.08 * rate), (data.length - 1 - i) / (.25 * rate));
+    data[i] = Math.max(-.18, Math.min(.18, data[i] * scale)) * fade;
+  }
+  return buffer;
+}
+buttons.forEach(button => button.addEventListener('click', async () => {
+  stop();
+  const ticket = request;
+  try {
+    context ??= new AudioContext();
+    stopButton.disabled = false;
+    await context.resume();
+    if (ticket !== request) return;
+    current = context.createBufferSource();
+    current.buffer = sample(button.dataset.kind);
+    current.connect(context.destination);
+    current.onended = () => { if (ticket === request) stop(); };
+    current.start();
+    button.setAttribute('aria-pressed', 'true');
+    statusLine.textContent = 'Playing ' + button.dataset.kind.toLowerCase() + ' noise';
+  } catch {
+    if (ticket === request) {
+      stop();
+      statusLine.textContent = 'Audio unavailable in this browser';
+    }
+  }
+}));
+stopButton.addEventListener('click', stop);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+</script>
+</body>
+</html>
