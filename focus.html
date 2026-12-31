@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25-Minute Study Timer with Rain Sounds | Hush Noise</title>
+<meta name="description" content="Start a free 25-minute focus timer with rain, a crackling fire or lake sounds. No music, sign-up or alarm. Learn how to set a gradual fade on iPhone.">
+<link rel="canonical" href="https://alexdea123.github.io/hush-support/focus.html">
+<meta property="og:title" content="Which sound would you work to for 25 minutes?">
+<meta property="og:description" content="Listen to forest rain, a crackling fire and ripples on a lake. Ten seconds each, right in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexdea123.github.io/hush-support/focus.html">
+<style>
+:root{color-scheme:dark;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#faf8ff;background:#0a0c19}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 85% 520px at 50% 0,#262849,transparent)}
+header,main,footer{width:min(90%,720px);margin:auto}
+header,footer,.action{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:.94rem}header{border-bottom:1px solid #ffffff25}header b{font-size:1.24rem;letter-spacing:-.035em}
+a{color:#d4d1ff;text-underline-offset:.2em}
+h1,h2{font:normal clamp(2.2rem,6vw,3.65rem)/1.05 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.85rem,5vw,2.45rem);margin-top:2.2rem}
+p,li{color:#c9cbe0;margin:12px 0}strong{color:#fff}ol{padding-left:1.4rem}li::marker{color:#c6baff}
+.kicker{font-size:.72rem;font-weight:650;text-transform:uppercase;letter-spacing:.15em;color:#bab8f8;margin:32px 0 14px}
+#samples{margin-top:20px;display:grid;gap:10px}
+button{--ink:#a5ead9;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:16px;padding:15px 20px;text-align:left;background:#14282a;color:var(--ink);border:1px solid #ffffff20;border-radius:17px;cursor:pointer;font:inherit}
+button:nth-child(2){--ink:#ffca97;background:#302026}
+button:nth-child(3){--ink:#bfcfff;background:#1c2240}
+button:hover,button[aria-pressed=true]{border-color:currentColor}
+button:before{content:"";position:absolute;inset:0;transform:scaleX(var(--time,0));transform-origin:left;background:currentColor;opacity:.09;z-index:-1}
+i{display:grid;place-items:center;border-radius:50%;height:44px;width:44px;flex:none;background:var(--ink)}
+i:before{content:"";border:8px solid transparent;border-left:12px solid #111425;margin-left:12px}
+[aria-pressed=true] i:before{border:0;margin:0;width:13px;height:13px;background:#111425;border-radius:2px}
+button b{display:block;font-size:1.1rem}small{display:block;font-size:.89rem;color:#ededf6}
+svg{width:26%;margin-left:auto;height:40px;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:.83}
+:focus-visible{outline:3px solid #ffebc1;outline-offset:4px}
+[role=status]{font-size:.85rem;margin:8px 0 0;min-height:1.6em}
+.action{padding:20px 0;border-block:1px solid #ffffff25;margin:20px 0}
+.action a{background:#cfcbff;color:#101223;border-radius:30px;font-weight:650;text-decoration:none;padding:12px 20px}
+footer{margin-top:2rem;border-top:1px solid #ffffff25}
+@media(max-width:570px){svg{display:none}button{padding:12px;gap:12px}.action a{width:100%;text-align:center}small{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){button:before{display:none}}
+section{margin-top:20px;text-align:center;padding:14px;background:#10172bef;border:1px solid #ffffff20;border-radius:18px}
+#clock{font-variant-numeric:tabular-nums;font-size:clamp(3.6rem,9vw,5rem);letter-spacing:-.045em;line-height:1.2;margin:0 0 14px}
+.controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.controls button,select{padding:10px 14px;border-radius:28px;font:inherit;font-weight:600;cursor:pointer;min-height:46px}
+select{color:#fff;background:#22293d;border:1px solid #ffffff30}
+#start{background:#a7ead6;color:#0b1722;min-width:125px;justify-content:center}
+#reset{background:transparent;color:#dedaff}
+.controls button:before{display:none}
+:disabled{cursor:default;opacity:.6}
+.note{font-size:.89rem}
+@media(max-width:510px){select{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header><b>Hush Noise</b><a href="./">Help &amp; support</a></header>
+<main>
+<p class="kicker">Listening guide &nbsp; / &nbsp; Focus</p>
+<h1>25-minute study timer with rain sounds</h1>
+<p>Pick a task and turn your volume low. Start with rain or try the other focus sounds below. The timer ends without a chime.</p>
+<section aria-label="Study timer">
+<div id="clock" role="timer" aria-label="Time remaining">25:00</div>
+<div class="controls"><select id="choice" aria-label="Focus sound"><option value="forest.m4a">Forest Rain</option><option value="cabin.m4a">Fireside</option><option value="lake.m4a">Night Lake</option></select>
+<button type="button" id="start">Start timer</button><button type="button" id="reset" disabled>Reset</button></div>
+<p role="status">Ready to start</p>
+</section>
+<p class="note">Keep this page visible. The timer repeats a short sample and pauses when you switch tabs or lock your screen.</p>
+<h2>Compare focus sounds for studying</h2>
+<p>Play each ten-second preview while reading the same sentence. Which do you stop noticing first? A preview pauses your timer.</p>
+<div id="samples">
+<button type="button" data-audio="forest.m4a" aria-pressed="false"><i aria-hidden="true"></i><span><b>Forest Rain</b><small>Fine rain over soft pink noise</small></span><svg aria-hidden="true" viewBox="0 0 182 40"><path d="M3 7V33 M8 5V35 M13 6V34 M18 6V34 M23 4V36 M28 8V32 M33 8V32 M38 3V37 M43 4V36 M48 6V34 M53 7V33 M58 3V37 M63 6V34 M68 7V33 M73 5V35 M78 6V34 M83 5V35 M88 4V36 M93 2V38 M98 3V37 M103 3V37 M108 3V37 M113 8V32 M118 8V32 M123 6V34 M128 4V36 M133 8V32 M138 6V34 M143 6V34 M148 7V33 M153 6V34 M158 6V34 M163 6V34 M168 4V36 M173 10V30 M178 16V24"/></svg></button>
+<button type="button" data-audio="cabin.m4a" aria-pressed="false"><i aria-hidden="true"></i><span><b>Fireside</b><small>A light crackle over brown noise</small></span><svg aria-hidden="true" viewBox="0 0 182 40"><path d="M3 6V34 M8 6V34 M13 3V37 M18 2V38 M23 6V34 M28 10V30 M33 8V32 M38 7V33 M43 10V30 M48 3V37 M53 3V37 M58 6V34 M63 8V32 M68 4V36 M73 6V34 M78 3V37 M83 4V36 M88 9V31 M93 5V35 M98 6V34 M103 6V34 M108 8V32 M113 7V33 M118 8V32 M123 4V36 M128 3V37 M133 4V36 M138 2V38 M143 4V36 M148 5V35 M153 6V34 M158 5V35 M163 5V35 M168 5V35 M173 13V27 M178 15V25"/></svg></button>
+<button type="button" data-audio="lake.m4a" aria-pressed="false"><i aria-hidden="true"></i><span><b>Night Lake</b><small>Ripples over a low, steady rumble</small></span><svg aria-hidden="true" viewBox="0 0 182 40"><path d="M3 9V31 M8 7V33 M13 5V35 M18 4V36 M23 5V35 M28 5V35 M33 6V34 M38 3V37 M43 5V35 M48 4V36 M53 5V35 M58 4V36 M63 4V36 M68 5V35 M73 8V32 M78 5V35 M83 5V35 M88 7V33 M93 6V34 M98 7V33 M103 6V34 M108 4V36 M113 4V36 M118 6V34 M123 7V33 M128 5V35 M133 8V32 M138 4V36 M143 2V38 M148 3V37 M153 2V38 M158 3V37 M163 6V34 M168 8V32 M173 13V27 M178 15V25"/></svg></button>
+</div>
+<p class="note">Samples from Hush Noise 2.0. Tap again to stop.</p>
+<noscript><p>Listen directly to <a href="forest.m4a">rain</a>, <a href="cabin.m4a">fire</a> or <a href="lake.m4a">water</a>.</p></noscript>
+<div class="action"><div><strong>Hush Noise for iPhone &amp; iPad</strong><small>Offline sound with the screen locked. One purchase.</small></div>
+<a href="https://apps.apple.com/app/apple-store/id6749832566?pt=127786103&amp;ct=HushFocus25&amp;mt=8">View on the App Store ↗</a></div>
+<h2>Try one task, one sound</h2>
+<p>Choose one page to revise or a short list of questions to answer. If you catch yourself waiting for a break in the rain, try Fireside. If the crackles or ripples keep pulling you away, try a <a href="noise-colors.html">steady noise color</a> instead.</p>
+<h2>How to set a rain timer on iPhone</h2>
+<p>For a longer session with your screen off, Hush 2.0 generates sound on your device without repeating a short clip. Here’s how to let the rain fade away in the last minute.</p>
+<ol>
+<li>Choose <strong>Forest Rain</strong>. Open <strong>Mixer</strong> to turn down the ambience if you want more of the underlying noise.</li>
+<li>Tap <strong>Timer</strong>, select <strong>25 minutes</strong> and set <strong>Fade out</strong> to <strong>1 minute</strong>. Confirm the timer and start playback.</li>
+<li>Lock your screen and get to work. At minute 24, the sound begins to fade. At minute 25, it ends without a chime.</li>
+</ol>
+<p>Pausing also pauses the countdown. If you like the balance, open Mixer and tap <strong>Save current mix</strong> to keep it for your next session.</p>
+</main>
+<footer><a href="./#help">Hush Noise support</a><a href="./#privacy">Privacy policy</a></footer>
+<script>
+const info=document.querySelector('[role=status]');
+let active;
+function stop(message='Playback stopped.'){
+  if(active){
+    active.audio.pause();
+    if(active.session)pauseSession();
+    else active.button.setAttribute('aria-pressed','false');
+    active.button?.style.removeProperty('--time');
+    active=null;
+  }
+  info.textContent=message;
+}
+const start=document.querySelector('#start'), reset=document.querySelector('#reset'), choice=document.querySelector('#choice'), clock=document.querySelector('#clock');
+const length=25*60;
+let remaining=length, end=0, interval;
+function display(){
+  const seconds=Math.ceil(remaining);
+  clock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function pauseSession(){
+  if(end)remaining=Math.max(0,(end-Date.now())/1000);
+  clearInterval(interval);
+  end=0;
+  start.textContent=remaining>0&&remaining<length?'Resume':'Start timer';
+  reset.disabled=remaining===length;
+  choice.disabled=false;
+  display();
+}
+function tick(){
+  if(!end)return;
+  remaining=Math.max(0,(end-Date.now())/1000);
+  if(!remaining){stop('Session complete. Take a break.');return}
+  display();
+}
+function clearTimer(){
+  remaining=length;
+  end=0;
+  pauseSession();
+}
+reset.onclick=()=>{stop('Timer reset.');clearTimer()};
+start.onclick=async()=>{
+  if(active?.session){stop('Timer paused.');return}
+  stop('Starting timer…');
+  if(!remaining)clearTimer();
+  const audio=new Audio(choice.value);
+  audio.loop=true;
+  active={audio,session:true};
+  choice.disabled=true;
+  start.textContent='Pause';
+  try{
+    await audio.play();
+    if(active?.audio!==audio){audio.pause();return}
+    end=Date.now()+remaining*1000;
+    reset.disabled=false;
+    info.textContent=choice.selectedOptions[0].text+' · Timer running';
+    interval=setInterval(tick,250);
+    audio.onerror=()=>{if(active?.audio===audio)stop('Playback interrupted. Resume to try again.')};
+  }catch{if(active?.audio===audio)stop('Playback unavailable. Try another browser.')}
+};
+
+for(const button of document.querySelectorAll('[data-audio]')){
+  button.addEventListener('click',async()=>{
+    if(active?.button===button){stop();return}
+    stop('Loading sample…');
+    choice.value=button.dataset.audio;
+    const audio=new Audio(button.dataset.audio);
+    const name=button.querySelector('b').textContent;
+    active={button,audio};
+    const current=()=>active?.audio===audio;
+    audio.onended=()=>{if(current())stop(name+' finished. Try another sound.')};
+    audio.ontimeupdate=()=>{if(current()&&audio.duration)button.style.setProperty('--time',audio.currentTime/audio.duration)};
+    try{
+      await audio.play();
+      if(!current()){audio.pause();return}
+      button.setAttribute('aria-pressed','true');
+      info.textContent='Playing '+name+'. Tap again to stop.';
+    }catch{if(current())stop('Could not play this sample. Try another browser.')}
+  });
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop(active.session?'Timer paused.':'Playback stopped.')});
+window.addEventListener('pagehide',()=>{if(active)stop()});
+</script>
+</body>
+</html>
